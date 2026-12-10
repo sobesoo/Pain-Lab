@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+html, body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+input[type="range"] { touch-action: pan-y; }
+
+/* ─── Animations des gestes ─── */
+.pl-wobble { animation: pl-wobble 2.4s ease-in-out infinite; }
+.pl-drop { animation: pl-drop 2.4s ease-in infinite; }
+.pl-spin { animation: pl-spin 3s linear infinite; }
+.pl-squash { animation: pl-squash 1.2s ease-in-out infinite; }
+.pl-fold { animation: pl-fold 2.4s ease-in-out infinite; }
+.pl-pulse { animation: pl-pulse 1.2s ease-in-out infinite; }
+.pl-circle { animation: pl-circle 1.4s linear infinite; }
+.pl-hand-l { animation: pl-hand-l 1.4s ease-in-out infinite; }
+.pl-hand-r { animation: pl-hand-r 1.4s ease-in-out infinite; }
+.pl-stretch { animation: pl-stretch 2.2s ease-in-out infinite; }
+.pl-slash { stroke-dasharray: 60; animation: pl-slash 2.4s ease-in-out infinite; }
+.pl-blade { animation: pl-blade 2.4s ease-in-out infinite; }
+
+@keyframes pl-wobble { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.06,.94); } }
+@keyframes pl-drop { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 80% { transform: translateY(46px); opacity: 1; } 100% { transform: translateY(54px); opacity: 0; } }
+@keyframes pl-spin { to { transform: rotate(360deg); } }
+@keyframes pl-squash { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.12,.78); } }
+@keyframes pl-fold { 0% { transform: rotate(0); } 50% { transform: rotate(-12deg) translateY(-6px); } 100% { transform: rotate(0); } }
+@keyframes pl-pulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes pl-circle { to { transform: rotate(360deg); } }
+@keyframes pl-hand-l { 0%,100% { transform: translate(0,0); } 50% { transform: translate(14px,-6px); } }
+@keyframes pl-hand-r { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-14px,-6px); } }
+@keyframes pl-stretch { 0%,100% { transform: scaleX(.8); } 50% { transform: scaleX(1.25); } }
+@keyframes pl-slash { 0%,40% { stroke-dashoffset: 60; } 70%,100% { stroke-dashoffset: 0; } }
+@keyframes pl-blade { 0%,100% { transform: translate(-20px,0); } 50% { transform: translate(30px,26px); } }
+
+@keyframes pl-ring { 0%,100% { box-shadow: 0 0 0 0 rgba(217,119,6,.5); } 50% { box-shadow: 0 0 0 12px rgba(217,119,6,0); } }
+.pl-ring { animation: pl-ring 1.6s ease-out infinite; }
+@keyframes pl-slide { from { transform: translateY(-120%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.pl-toast { animation: pl-slide .3s ease-out; }
+@keyframes pl-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.pl-sheet { animation: pl-up .25s ease-out; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
