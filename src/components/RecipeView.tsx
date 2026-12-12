@@ -71,7 +71,7 @@ export default function RecipeView({
   return (
     <div className="space-y-3">
       {/* Rétroplanning */}
-      <Card className="bg-gradient-to-br from-amber-50 to-white">
+      <Card className="bg-gradient-to-br from-chrome-blue-tint to-chrome-surface">
         <H sub="L'appli remonte le temps pour vous">📅 Rétroplanning</H>
         <Segmented
           value={cfg.schedule.mode}
@@ -86,20 +86,20 @@ export default function RecipeView({
           type="datetime-local"
           value={cfg.schedule.at}
           onChange={(e) => up({ schedule: { ...cfg.schedule, at: e.target.value } })}
-          className="mt-3 w-full rounded-xl bg-white px-3 py-3 text-base font-semibold ring-1 ring-stone-300 focus:ring-2 focus:ring-amber-500"
+          className="mt-3 w-full rounded-xl bg-chrome-surface px-3 py-3 text-base font-semibold ring-1 ring-chrome-line focus:ring-2 focus:ring-chrome-blue"
         />
-        <div className="mt-3 rounded-xl bg-amber-600 p-3 text-white shadow">
-          <div className="text-xs uppercase tracking-wide text-amber-100">Vous devez commencer</div>
+        <div className="mt-3 rounded-xl bg-chrome-blue-strong p-3 text-white shadow">
+          <div className="text-xs uppercase tracking-wide text-chrome-blue-soft">Vous devez commencer</div>
           <div className="text-lg font-bold capitalize">
             {first.id === "mix" ? "le pétrissage" : first.title.toLowerCase()} {fmtFull(first.startMs)}
           </div>
-          {first.id !== "mix" && <div className="text-sm text-amber-100">Pétrissage : {fmtFull(mix.startMs)}</div>}
+          {first.id !== "mix" && <div className="text-sm text-chrome-blue-soft">Pétrissage : {fmtFull(mix.startMs)}</div>}
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
-          <div className="rounded-xl bg-white p-2 ring-1 ring-stone-200">🔥 Enfournement<div className="font-bold capitalize">{fmtFull(plan.bakeMs)}</div></div>
-          <div className="rounded-xl bg-white p-2 ring-1 ring-stone-200">🍽 Dégustation<div className="font-bold capitalize">{fmtFull(plan.eatMs)}</div></div>
+          <div className="rounded-xl bg-chrome-surface p-2 ring-1 ring-chrome-line">🔥 Enfournement<div className="font-bold capitalize">{fmtFull(plan.bakeMs)}</div></div>
+          <div className="rounded-xl bg-chrome-surface p-2 ring-1 ring-chrome-line">🍽 Dégustation<div className="font-bold capitalize">{fmtFull(plan.eatMs)}</div></div>
         </div>
-        <div className="mt-2 text-xs text-stone-500">Durée totale : {fmtDur(recipe.totalMin)} (refroidissement inclus : {fmtDur(recipe.bake.coolMin)})</div>
+        <div className="mt-2 text-xs text-chrome-muted">Durée totale : {fmtDur(recipe.totalMin)} (refroidissement inclus : {fmtDur(recipe.bake.coolMin)})</div>
         {past && <Impact tone="red">⚠ Ce créneau commence dans le passé. Choisissez une heure plus tardive ou utilisez « Je commence à ».</Impact>}
       </Card>
 
@@ -111,20 +111,20 @@ export default function RecipeView({
       <Card>
         <H sub={`${cfg.qty} × ${cfg.unitWeight} g · ${recipe.totalDough} g de pâte · farine ${recipe.flourTotal} g`}>🧾 La recette</H>
         <div className="mb-2 flex flex-wrap gap-1.5 text-xs">
-          <span className="rounded-full bg-amber-100 px-2 py-1 font-semibold text-amber-800">💧 {recipe.hydBase}% {recipe.hydExtra > 0 && `(+${recipe.hydExtra}% ajouts)`}</span>
-          <span className="rounded-full bg-sky-100 px-2 py-1 font-semibold text-sky-800">🌡 eau à {recipe.water.temp} °C</span>
-          <span className="rounded-full bg-stone-100 px-2 py-1 font-semibold text-stone-700">🧂 sel {recipe.saltPct}%</span>
-          {recipe.tags.map((t) => <span key={t} className="rounded-full bg-emerald-100 px-2 py-1 font-semibold text-emerald-800">{t}</span>)}
+          <span className="rounded-full bg-chrome-blue-tint px-2 py-1 font-semibold text-chrome-blue">💧 {recipe.hydBase}% {recipe.hydExtra > 0 && `(+${recipe.hydExtra}% ajouts)`}</span>
+          <span className="rounded-full bg-sky-950 px-2 py-1 font-semibold text-sky-300">🌡 eau à {recipe.water.temp} °C</span>
+          <span className="rounded-full bg-chrome-raised px-2 py-1 font-semibold text-chrome-ink">🧂 sel {recipe.saltPct}%</span>
+          {recipe.tags.map((t) => <span key={t} className="rounded-full bg-emerald-950 px-2 py-1 font-semibold text-emerald-300">{t}</span>)}
         </div>
         {groups.map(([g, items]) => (
           <div key={g} className="mb-3">
-            <div className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-700">{g}</div>
-            <ul className="divide-y divide-stone-100 rounded-xl ring-1 ring-stone-200">
+            <div className="mb-1 text-xs font-bold uppercase tracking-wide text-chrome-blue">{g}</div>
+            <ul className="divide-y divide-chrome-line rounded-xl ring-1 ring-chrome-line">
               {items.map((i, k) => (
                 <li key={k} className="flex items-start justify-between gap-3 px-3 py-2 text-sm">
                   <span>
                     {i.name}
-                    {i.note && <span className="block text-xs text-stone-500">{i.note}</span>}
+                    {i.note && <span className="block text-xs text-chrome-muted">{i.note}</span>}
                   </span>
                   <b className="shrink-0 tabular-nums">{i.grams} g</b>
                 </li>
@@ -149,9 +149,9 @@ export default function RecipeView({
               return (
                 <li key={"a" + e.a.id}>
                   {header && <DayHeader d={header} />}
-                  <div className="flex gap-2 rounded-xl bg-red-50 p-2 text-sm ring-1 ring-red-200">
-                    <span className="w-12 shrink-0 font-bold tabular-nums text-red-700">{fmtClock(e.at)}</span>
-                    <span>🔔 <b>{e.a.title}</b><span className="block text-xs text-red-800/80">{e.a.detail}</span></span>
+                  <div className="flex gap-2 rounded-xl bg-red-950 p-2 text-sm ring-1 ring-red-800">
+                    <span className="w-12 shrink-0 font-bold tabular-nums text-red-300">{fmtClock(e.at)}</span>
+                    <span>🔔 <b>{e.a.title}</b><span className="block text-xs text-red-300/80">{e.a.detail}</span></span>
                   </div>
                 </li>
               );
@@ -161,18 +161,18 @@ export default function RecipeView({
             return (
               <li key={s.id}>
                 {header && <DayHeader d={header} />}
-                <button onClick={() => setOpen(isOpen ? null : s.id)} className="w-full rounded-xl bg-stone-50 p-2 text-left text-sm ring-1 ring-stone-200">
+                <button onClick={() => setOpen(isOpen ? null : s.id)} className="w-full rounded-xl bg-chrome-raised p-2 text-left text-sm ring-1 ring-chrome-line">
                   <div className="flex gap-2">
-                    <span className="w-12 shrink-0 font-bold tabular-nums text-amber-700">{fmtClock(e.at)}</span>
+                    <span className="w-12 shrink-0 font-bold tabular-nums text-chrome-blue">{fmtClock(e.at)}</span>
                     <span className="flex-1">
                       <b>{s.title}</b>
-                      {s.durationMin > 0 && <span className="ml-1 text-xs text-stone-500">· {fmtDur(s.durationMin)}</span>}
+                      {s.durationMin > 0 && <span className="ml-1 text-xs text-chrome-muted">· {fmtDur(s.durationMin)}</span>}
                     </span>
                     {s.gesture && <span>🎬</span>}
                   </div>
                   {isOpen && (
                     <div className="mt-2 space-y-2">
-                      <p className="text-stone-700">{s.detail}</p>
+                      <p className="text-chrome-ink">{s.detail}</p>
                       {s.gesture && <GestureCard id={s.gesture} compact />}
                     </div>
                   )}
@@ -185,15 +185,15 @@ export default function RecipeView({
 
       <Card>
         <Label>Nom de la fournée</Label>
-        <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-xl bg-stone-100 px-3 py-2.5 text-base ring-1 ring-stone-200" />
+        <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-xl bg-chrome-raised px-3 py-2.5 text-base ring-1 ring-chrome-line" />
         <div className="mt-3 grid grid-cols-2 gap-2">
           <Btn className="col-span-2 py-3.5 text-base" onClick={launch}>▶ Lancer en mode cuisine</Btn>
           <Btn variant="ghost" onClick={save}>💾 Sauvegarder</Btn>
           <Btn variant="ghost" onClick={exportIcs}>📆 Export agenda (.ics)</Btn>
           <Btn variant="danger" className="col-span-2" onClick={onPanic}>🆘 J'ai un imprévu</Btn>
         </div>
-        {saved && <div className="mt-2 text-center text-sm font-medium text-emerald-700">{saved}</div>}
-        <p className="mt-2 text-xs text-stone-500">
+        {saved && <div className="mt-2 text-center text-sm font-medium text-emerald-400">{saved}</div>}
+        <p className="mt-2 text-xs text-chrome-muted">
           Astuce : l'export .ics crée des alarmes dans l'agenda Android, qui sonnent même écran verrouillé.
         </p>
       </Card>
@@ -202,5 +202,5 @@ export default function RecipeView({
 }
 
 function DayHeader({ d }: { d: string }) {
-  return <div className="mb-1 mt-3 text-xs font-bold uppercase tracking-wide text-stone-400 first:mt-0">{d}</div>;
+  return <div className="mb-1 mt-3 text-xs font-bold uppercase tracking-wide text-chrome-muted first:mt-0">{d}</div>;
 }

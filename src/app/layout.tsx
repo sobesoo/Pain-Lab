@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#b45309",
+  themeColor: "#202124",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">
-      <body className="bg-amber-50 text-stone-900 antialiased">{children}</body>
+      <body className="bg-chrome-bg text-chrome-ink antialiased">{children}</body>
     </html>
   );
 }

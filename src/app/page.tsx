@@ -85,39 +85,39 @@ export default function Home() {
 
   if (!ready)
     return (
-      <div className="flex min-h-screen items-center justify-center bg-amber-50 text-5xl">🍞</div>
+      <div className="flex min-h-screen items-center justify-center bg-chrome-bg text-5xl">🍞</div>
     );
 
   return (
-    <div className="min-h-screen bg-amber-50/60">
+    <div className="min-h-screen bg-chrome-bg">
       {/* Alertes */}
       <div className="fixed inset-x-0 top-0 z-40 mx-auto max-w-xl space-y-2 p-2">
         {toasts.map((t) => (
-          <div key={t.id} className="pl-toast rounded-2xl bg-stone-900 p-3 text-white shadow-2xl ring-2 ring-amber-400">
+          <div key={t.id} className="pl-toast rounded-2xl bg-chrome-surface p-3 text-white shadow-2xl ring-2 ring-chrome-blue">
             <div className="flex items-start gap-2">
               <span className="text-2xl">🔔</span>
               <div className="min-w-0 flex-1">
                 <div className="font-bold">{t.title}</div>
-                <div className="line-clamp-3 text-sm text-stone-300">{t.body}</div>
+                <div className="line-clamp-3 text-sm text-chrome-muted">{t.body}</div>
               </div>
-              <button className="text-stone-400" onClick={() => setToasts((x) => x.filter((y) => y.id !== t.id))}>✕</button>
+              <button className="text-chrome-muted" onClick={() => setToasts((x) => x.filter((y) => y.id !== t.id))}>✕</button>
             </div>
             <div className="mt-2 flex gap-2">
-              <button className="flex-1 rounded-lg bg-amber-500 py-1.5 text-sm font-bold text-stone-900" onClick={() => { setToasts((x) => x.filter((y) => y.id !== t.id)); setTab("live"); }}>Voir l'étape</button>
+              <button className="flex-1 rounded-lg bg-chrome-blue py-1.5 text-sm font-bold text-chrome-bg" onClick={() => { setToasts((x) => x.filter((y) => y.id !== t.id)); setTab("live"); }}>Voir l'étape</button>
             </div>
           </div>
         ))}
       </div>
 
-      <header className="sticky top-0 z-30 bg-gradient-to-r from-amber-700 to-amber-600 text-white shadow">
+      <header className="sticky top-0 z-30 bg-gradient-to-r from-chrome-raised to-chrome-surface text-white shadow border-b border-chrome-line">
         <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-3">
           <div>
             <div className="text-xl font-black tracking-tight">🥖 PainLab</div>
-            <div className="text-[11px] text-amber-100">Simulateur &amp; guide de panification</div>
+            <div className="text-[11px] text-chrome-blue-soft">Simulateur &amp; guide de panification</div>
           </div>
           <div className="flex items-center gap-2">
             {installEvt && (
-              <button className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-amber-800" onClick={async () => { await installEvt.prompt(); setInstallEvt(null); }}>
+              <button className="rounded-full bg-chrome-blue px-3 py-1.5 text-xs font-bold text-chrome-bg" onClick={async () => { await installEvt.prompt(); setInstallEvt(null); }}>
                 📲 Installer
               </button>
             )}
@@ -135,14 +135,14 @@ export default function Home() {
         {tab === "wiki" && <Encyclopedia />}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-chrome-line bg-chrome-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
         <div className="mx-auto grid max-w-xl grid-cols-4">
           {TABS.map((t) => (
-            <button key={t.id} onClick={() => setTab(t.id)} className={`relative flex flex-col items-center py-2 text-[11px] font-semibold ${tab === t.id ? "text-amber-700" : "text-stone-500"}`}>
+            <button key={t.id} onClick={() => setTab(t.id)} className={`relative flex flex-col items-center py-2 text-[11px] font-semibold ${tab === t.id ? "text-chrome-blue" : "text-chrome-muted"}`}>
               <span className={`text-2xl transition ${tab === t.id ? "scale-110" : ""}`}>{t.icon}</span>
               {t.label}
               {t.id === "live" && active && <span className="pl-ring absolute right-[28%] top-1.5 h-2.5 w-2.5 rounded-full bg-red-500" />}
-              {tab === t.id && <span className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-amber-600" />}
+              {tab === t.id && <span className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-chrome-blue-strong" />}
             </button>
           ))}
         </div>

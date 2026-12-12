@@ -32,30 +32,30 @@ export default function PanicSheet({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={onClose}>
-      <div className="pl-sheet max-h-[90vh] w-full overflow-y-auto rounded-t-3xl bg-white p-4 pb-8" onClick={(e) => e.stopPropagation()}>
-        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-stone-300" />
+      <div className="pl-sheet max-h-[90vh] w-full overflow-y-auto rounded-t-3xl bg-chrome-surface p-4 pb-8" onClick={(e) => e.stopPropagation()}>
+        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-chrome-line" />
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold">🆘 J'ai un imprévu</h2>
-          <button className="text-2xl text-stone-400" onClick={onClose}>✕</button>
+          <button className="text-2xl text-chrome-muted" onClick={onClose}>✕</button>
         </div>
         {!run && <Impact tone="blue">Aucune fournée en cours : les conseils ci-dessous sont génériques. Lancez une fournée pour que le planning se mette à jour.</Impact>}
 
         {mode === "menu" && (
           <div className="mt-4 space-y-3">
-            <button onClick={() => setMode("rise")} className="w-full rounded-2xl bg-amber-50 p-4 text-left ring-1 ring-amber-200 active:scale-[.98]">
-              <div className="font-bold text-amber-900">🫧 Ma pâte n'a pas assez gonflé</div>
-              <div className="text-sm text-stone-600">Je recalcule le temps d'apprêt restant.</div>
+            <button onClick={() => setMode("rise")} className="w-full rounded-2xl bg-chrome-blue-tint p-4 text-left ring-1 ring-chrome-line active:scale-[.98]">
+              <div className="font-bold text-chrome-blue">🫧 Ma pâte n'a pas assez gonflé</div>
+              <div className="text-sm text-chrome-muted">Je recalcule le temps d'apprêt restant.</div>
             </button>
-            <button onClick={() => setMode("leave")} className="w-full rounded-2xl bg-sky-50 p-4 text-left ring-1 ring-sky-200 active:scale-[.98]">
-              <div className="font-bold text-sky-900">🚪 Je dois partir, je ne peux pas cuire maintenant</div>
-              <div className="text-sm text-stone-600">Comment bloquer la pâte au frigo en urgence.</div>
+            <button onClick={() => setMode("leave")} className="w-full rounded-2xl bg-sky-950 p-4 text-left ring-1 ring-sky-800 active:scale-[.98]">
+              <div className="font-bold text-sky-200">🚪 Je dois partir, je ne peux pas cuire maintenant</div>
+              <div className="text-sm text-chrome-muted">Comment bloquer la pâte au frigo en urgence.</div>
             </button>
           </div>
         )}
 
         {mode === "rise" && (
           <div>
-            <button className="mt-2 text-sm text-amber-700 underline" onClick={() => setMode("menu")}>← Retour</button>
+            <button className="mt-2 text-sm text-chrome-blue underline" onClick={() => setMode("menu")}>← Retour</button>
             <Slider label="Gonflement actuel (par rapport à ce qui est attendu)" value={pct} min={0} max={95} step={5} unit=" %" onChange={setPct} />
             <Label>Nouvel emplacement</Label>
             <Segmented value={newTemp} onChange={setNewTemp} options={[{ v: plannedTemp, label: `Inchangé (${plannedTemp} °C)` }, { v: 27, label: "♨ Étuve 27 °C" }, { v: 30, label: "🔥 Chaud 30 °C" }]} />
@@ -72,17 +72,17 @@ export default function PanicSheet({
                 ✔ Appliquer au planning
               </Btn>
             )}
-            {applied && <div className="mt-2 text-sm font-medium text-emerald-700">{applied}</div>}
+            {applied && <div className="mt-2 text-sm font-medium text-emerald-400">{applied}</div>}
           </div>
         )}
 
         {mode === "leave" && (
           <div>
-            <button className="mt-2 text-sm text-amber-700 underline" onClick={() => setMode("menu")}>← Retour</button>
+            <button className="mt-2 text-sm text-chrome-blue underline" onClick={() => setMode("menu")}>← Retour</button>
             <Label>Je serai de retour le</Label>
-            <input type="datetime-local" value={returnAt} onChange={(e) => setReturnAt(e.target.value)} className="w-full rounded-xl bg-stone-100 px-3 py-3 text-base font-semibold ring-1 ring-stone-300" />
+            <input type="datetime-local" value={returnAt} onChange={(e) => setReturnAt(e.target.value)} className="w-full rounded-xl bg-chrome-raised px-3 py-3 text-base font-semibold ring-1 ring-chrome-line" />
             {phase === "proof" && <Slider label="Avancement de l'apprêt" value={pct} min={0} max={100} step={10} unit=" %" onChange={setPct} />}
-            <div className="mt-1 text-xs text-stone-500">Absence : {away > 0 ? fmtDur(away) : "—"} · étape actuelle : {stageName}</div>
+            <div className="mt-1 text-xs text-chrome-muted">Absence : {away > 0 ? fmtDur(away) : "—"} · étape actuelle : {stageName}</div>
             <Impact tone="blue">
               <ul className="space-y-1.5">{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
             </Impact>
@@ -94,7 +94,7 @@ export default function PanicSheet({
                 ⏸ Décaler le planning à mon retour
               </Btn>
             )}
-            {applied && <div className="mt-2 text-sm font-medium text-emerald-700">{applied}</div>}
+            {applied && <div className="mt-2 text-sm font-medium text-emerald-400">{applied}</div>}
           </div>
         )}
       </div>

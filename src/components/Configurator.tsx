@@ -43,17 +43,17 @@ export default function Configurator({
             key={s.k}
             onClick={() => setStep(i)}
             className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-              i === step ? "bg-amber-600 text-white shadow" : i < step ? "bg-amber-100 text-amber-800" : "bg-white text-stone-500 ring-1 ring-stone-200"
+              i === step ? "bg-chrome-blue-strong text-white shadow" : i < step ? "bg-chrome-blue-tint text-chrome-blue" : "bg-chrome-surface text-chrome-muted ring-1 ring-chrome-line"
             }`}
           >
-            <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] ${i === step ? "bg-white/25" : "bg-black/5"}`}>{s.k}</span>
+            <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] ${i === step ? "bg-white/25" : "bg-white/10"}`}>{s.k}</span>
             {s.t}
           </button>
         ))}
       </div>
 
       {/* Résumé en temps réel */}
-      <div className="rounded-xl bg-stone-900 px-3 py-2 text-xs text-stone-100">
+      <div className="rounded-xl bg-chrome-surface px-3 py-2 text-xs text-chrome-ink">
         <div className="flex flex-wrap gap-x-3 gap-y-0.5">
           <span>🍞 {cfg.qty} × {cfg.unitWeight} g</span>
           <span>💧 {recipe.hydBase}%{recipe.hydExtra > 0 ? ` (+${recipe.hydExtra}%)` : ""}</span>
@@ -124,7 +124,7 @@ function StepA({ cfg, up, setCfg, recipe }: P & { setCfg: (f: (c: Config) => Con
         {(Object.keys(BREADS) as BreadId[]).map((id) => (
           <Chip key={id} active={cfg.bread === id} onClick={() => pickBread(id)}>
             <div className="font-bold">{BREADS[id].name}</div>
-            <div className={`text-xs font-normal ${cfg.bread === id ? "text-amber-100" : "text-stone-500"}`}>{BREADS[id].desc}</div>
+            <div className={`text-xs font-normal ${cfg.bread === id ? "text-chrome-blue-soft" : "text-chrome-muted"}`}>{BREADS[id].desc}</div>
           </Chip>
         ))}
       </div>
@@ -172,7 +172,7 @@ function StepA({ cfg, up, setCfg, recipe }: P & { setCfg: (f: (c: Config) => Con
 
       <Slider label="Quantité" value={cfg.qty} min={1} max={12} unit=" pièce(s)" onChange={(v) => up({ qty: v })} />
       <Slider label="Poids unitaire (pâton cru)" value={cfg.unitWeight} min={40} max={1500} step={10} unit=" g" onChange={(v) => up({ unitWeight: v })} />
-      <div className="mt-1 text-xs text-stone-500">Total pâte : {cfg.qty * cfg.unitWeight} g</div>
+      <div className="mt-1 text-xs text-chrome-muted">Total pâte : {cfg.qty * cfg.unitWeight} g</div>
 
       <Impact>
         🔥 <b>Impact automatique</b> — ratio surface/volume ≈ {recipe.bake.sv.toFixed(2)} cm⁻¹ ({recipe.bake.sv > 0.8 ? "élevé" : recipe.bake.sv > 0.5 ? "moyen" : "faible"}) :
@@ -199,34 +199,34 @@ function StepB({ cfg, up }: Omit<P, "recipe">) {
     <Card>
       <H sub="Jusqu'à 3 farines, mélangées en pourcentage">B · Les farines</H>
       {slots.map((i) => (
-        <div key={i} className="mb-2 rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200">
+        <div key={i} className="mb-2 rounded-xl bg-chrome-raised p-3 ring-1 ring-chrome-line">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">{i + 1}</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-chrome-blue-strong text-xs font-bold text-white">{i + 1}</span>
             <select
               value={cfg.flours[i].id}
               onChange={(e) => setSlot(i, { id: e.target.value as FlourId })}
-              className="flex-1 rounded-lg bg-white px-2 py-2 text-sm font-medium ring-1 ring-stone-300"
+              className="flex-1 rounded-lg bg-chrome-surface px-2 py-2 text-sm font-medium ring-1 ring-chrome-line"
             >
               {(Object.keys(FLOURS) as FlourId[]).map((id) => (
                 <option key={id} value={id}>{FLOURS[id].name}</option>
               ))}
             </select>
-            <span className="w-14 text-right text-lg font-bold text-amber-700">{pcts[i]}%</span>
+            <span className="w-14 text-right text-lg font-bold text-chrome-blue">{pcts[i]}%</span>
           </div>
           {i > 0 && (
             <input
               type="range" min={0} max={i === 1 ? 100 - p2 : 100 - p1} step={5}
               value={cfg.flours[i].pct}
               onChange={(e) => setSlot(i, { pct: Number(e.target.value) })}
-              className="mt-2 h-2 w-full accent-amber-600"
+              className="mt-2 h-2 w-full accent-chrome-blue-strong"
             />
           )}
-          {i === 0 && <div className="mt-1 text-xs text-stone-500">Farine principale : complète automatiquement à 100 %.</div>}
+          {i === 0 && <div className="mt-1 text-xs text-chrome-muted">Farine principale : complète automatiquement à 100 %.</div>}
         </div>
       ))}
       <div className="mt-1 flex h-3 overflow-hidden rounded-full">
         {pcts.map((p, i) => (
-          <div key={i} style={{ width: `${p}%`, background: ["#d97706", "#92400e", "#fbbf24"][i] }} />
+          <div key={i} style={{ width: `${p}%`, background: ["#1a73e8", "#8ab4f8", "#aecbfa"][i] }} />
         ))}
       </div>
 
@@ -235,7 +235,7 @@ function StepB({ cfg, up }: Omit<P, "recipe">) {
       </Impact>
 
       <label className="mt-3 flex items-center gap-2 text-sm font-medium">
-        <input type="checkbox" checked={expert} onChange={(e) => up({ hydrationOverride: e.target.checked ? rec : null })} className="h-4 w-4 accent-amber-600" />
+        <input type="checkbox" checked={expert} onChange={(e) => up({ hydrationOverride: e.target.checked ? rec : null })} className="h-4 w-4 accent-chrome-blue-strong" />
         Mode expert : forcer l'hydratation
       </label>
       {expert && (
@@ -264,7 +264,7 @@ function StepC({ cfg, up, recipe }: P) {
                 fermHours: isLevain(id) && cfg.fermHours < 6 ? 8 : isLevain(cfg.agent) && !isLevain(id) && cfg.fermHours > 6 ? 4 : cfg.fermHours,
               })}>
                 <div className="font-bold">{AGENTS[id].name}</div>
-                <div className={`text-xs font-normal ${cfg.agent === id ? "text-amber-100" : "text-stone-500"}`}>{AGENTS[id].desc}</div>
+                <div className={`text-xs font-normal ${cfg.agent === id ? "text-chrome-blue-soft" : "text-chrome-muted"}`}>{AGENTS[id].desc}</div>
               </Chip>
             ))}
           </div>
@@ -326,9 +326,9 @@ function StepD({ cfg, up, recipe }: P) {
       </div>
       <div className="mt-2 flex items-center gap-2">
         <Btn variant="ghost" onClick={detect} disabled={busy}>{busy ? "Recherche…" : "📍 Détecter via la météo"}</Btn>
-        {cfg.tFlour !== null && <button className="text-xs text-stone-500 underline" onClick={() => up({ tFlour: null })}>farine = cuisine</button>}
+        {cfg.tFlour !== null && <button className="text-xs text-chrome-muted underline" onClick={() => up({ tFlour: null })}>farine = cuisine</button>}
       </div>
-      {msg && <div className="mt-1 text-xs text-stone-600">{msg}</div>}
+      {msg && <div className="mt-1 text-xs text-chrome-muted">{msg}</div>}
 
       <Label>Type d'eau</Label>
       <Segmented
@@ -336,7 +336,7 @@ function StepD({ cfg, up, recipe }: P) {
         onChange={(v) => up({ waterMode: v })}
         options={[{ v: "cold", label: "❄ Froide" }, { v: "warm", label: "🌤 Tiède" }, { v: "hot", label: "🔥 Chaude" }]}
       />
-      <div className="mt-1 text-xs text-stone-500">
+      <div className="mt-1 text-xs text-chrome-muted">
         {cfg.waterMode === "cold" && "Pour ralentir la pousse ou un pétrissage mécanique long (pâte visée à 21 °C)."}
         {cfg.waterMode === "warm" && "Standard (pâte visée à 24 °C)."}
         {cfg.waterMode === "hot" && "Pour démarrer vite en hiver (pâte visée à 27 °C)."}
@@ -345,12 +345,12 @@ function StepD({ cfg, up, recipe }: P) {
       <Label>Pétrissage</Label>
       <Segmented value={cfg.mixer} onChange={(v) => up({ mixer: v })} options={[{ v: "hand", label: "✋ À la main" }, { v: "robot", label: "⚙ Robot" }]} />
 
-      <div className="mt-4 rounded-2xl bg-gradient-to-br from-sky-500 to-sky-700 p-4 text-center text-white shadow">
-        <div className="text-xs uppercase tracking-wider text-sky-100">Eau de coulage idéale</div>
+      <div className="mt-4 rounded-2xl bg-gradient-to-br from-chrome-blue-strong to-[#0b57d0] p-4 text-center text-white shadow">
+        <div className="text-xs uppercase tracking-wider text-chrome-blue-soft">Eau de coulage idéale</div>
         <div className="text-5xl font-black">{recipe.water.temp}°C</div>
-        <div className="mt-1 text-xs text-sky-100">« Utilisez une eau à {recipe.water.temp} °C »</div>
+        <div className="mt-1 text-xs text-chrome-blue-soft">« Utilisez une eau à {recipe.water.temp} °C »</div>
       </div>
-      <div className="mt-2 text-xs text-stone-500">Calcul : {recipe.water.formula}</div>
+      <div className="mt-2 text-xs text-chrome-muted">Calcul : {recipe.water.formula}</div>
       {recipe.water.note && <Impact tone="red">{recipe.water.note}</Impact>}
     </Card>
   );
@@ -380,7 +380,7 @@ function StepE({ cfg, up, recipe }: P) {
         onChange={(v) => up({ rises: v })}
         options={[{ v: 1 as const, label: "1 levée (rapide)" }, { v: 2 as const, label: "2 levées (classique)" }]}
       />
-      <div className="mt-1 text-xs text-stone-500">
+      <div className="mt-1 text-xs text-chrome-muted">
         {cfg.rises === 1 ? "Pousse directe après façonnage." : "Pointage en masse + apprêt après façonnage."}
       </div>
 
@@ -437,7 +437,7 @@ function StepF({ cfg, up, recipe }: P) {
           <Label>Support de cuisson</Label>
           <Segmented value={cfg.surface} onChange={(v) => up({ surface: v })} options={[{ v: "plate", label: "Plaque" }, { v: "stone", label: "Pierre" }, { v: "steel", label: "Acier" }]} />
           <label className="mt-3 flex items-center gap-2 text-sm font-medium">
-            <input type="checkbox" checked={cfg.steam} onChange={(e) => up({ steam: e.target.checked })} className="h-4 w-4 accent-amber-600" />
+            <input type="checkbox" checked={cfg.steam} onChange={(e) => up({ steam: e.target.checked })} className="h-4 w-4 accent-chrome-blue-strong" />
             💨 Coup de buée (lèchefrite + eau bouillante)
           </label>
         </>
