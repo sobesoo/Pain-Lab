@@ -28,7 +28,7 @@ function Stars({ value, onChange }: { value: number; onChange?: (v: number) => v
   return (
     <span className="inline-flex">
       {[1, 2, 3, 4, 5].map((i) => (
-        <button key={i} type="button" disabled={!onChange} onClick={() => onChange?.(i)} className={`text-2xl leading-none ${i <= value ? "text-amber-500" : "text-stone-300"}`}>★</button>
+        <button key={i} type="button" disabled={!onChange} onClick={() => onChange?.(i)} className={`text-2xl leading-none ${i <= value ? "text-chrome-blue" : "text-chrome-line"}`}>★</button>
       ))}
     </span>
   );
@@ -119,35 +119,35 @@ export default function Journal({
       <Card>
         <H sub="Notez tant que le goût est frais">📝 Nouvelle fournée</H>
         <Label>Titre</Label>
-        <input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} className="w-full rounded-xl bg-stone-100 px-3 py-2.5 ring-1 ring-stone-200" placeholder="Baguettes du dimanche" />
+        <input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} className="w-full rounded-xl bg-chrome-raised px-3 py-2.5 ring-1 ring-chrome-line" placeholder="Baguettes du dimanche" />
         <Label>Date</Label>
-        <input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} className="w-full rounded-xl bg-stone-100 px-3 py-2.5 ring-1 ring-stone-200" />
-        {f.summary && <div className="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-900">{f.summary}</div>}
+        <input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} className="w-full rounded-xl bg-chrome-raised px-3 py-2.5 ring-1 ring-chrome-line" />
+        {f.summary && <div className="mt-2 rounded-lg bg-chrome-blue-tint p-2 text-xs text-chrome-blue">{f.summary}</div>}
         <Label>Photo</Label>
         {f.photo && /* eslint-disable-next-line @next/next/no-img-element */ <img src={f.photo} alt="Fournée" className="mb-2 max-h-64 w-full rounded-xl object-cover" />}
-        <label className="block cursor-pointer rounded-xl bg-stone-100 p-3 text-center text-sm font-semibold ring-1 ring-dashed ring-stone-300">
+        <label className="block cursor-pointer rounded-xl bg-chrome-raised p-3 text-center text-sm font-semibold ring-1 ring-dashed ring-chrome-line">
           📷 {f.photo ? "Changer la photo" : "Prendre / choisir une photo"}
           <input type="file" accept="image/*" capture="environment" className="hidden" onChange={async (e) => {
             const file = e.target.files?.[0];
             if (file) setF({ ...f, photo: await resize(file) });
           }} />
         </label>
-        <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-semibold text-stone-600">
+        <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-semibold text-chrome-muted">
           <div>Global<Stars value={f.rating} onChange={(v) => setF({ ...f, rating: v })} /></div>
           <div>Croûte<Stars value={f.crust} onChange={(v) => setF({ ...f, crust: v })} /></div>
           <div>Mie<Stars value={f.crumb} onChange={(v) => setF({ ...f, crumb: v })} /></div>
         </div>
         <Label>Notes</Label>
-        <textarea value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} rows={3} className="w-full rounded-xl bg-stone-100 px-3 py-2.5 ring-1 ring-stone-200" placeholder="Goût, texture, alvéolage…" />
+        <textarea value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} rows={3} className="w-full rounded-xl bg-chrome-raised px-3 py-2.5 ring-1 ring-chrome-line" placeholder="Goût, texture, alvéolage…" />
         <Label>Problèmes constatés</Label>
         <div className="flex flex-wrap gap-1.5">
           {Object.keys(PROBLEMS).map((t) => (
-            <button key={t} type="button" onClick={() => toggleTag(t)} className={`rounded-full px-3 py-1 text-xs font-semibold ${f.adjustments.includes(`• ${t} →`) ? "bg-amber-600 text-white" : "bg-stone-100 text-stone-700"}`}>{t}</button>
+            <button key={t} type="button" onClick={() => toggleTag(t)} className={`rounded-full px-3 py-1 text-xs font-semibold ${f.adjustments.includes(`• ${t} →`) ? "bg-chrome-blue-strong text-white" : "bg-chrome-raised text-chrome-ink"}`}>{t}</button>
           ))}
         </div>
         <Label>Ajustements pour la prochaine fois</Label>
-        <textarea value={f.adjustments} onChange={(e) => setF({ ...f, adjustments: e.target.value })} rows={4} className="w-full rounded-xl bg-stone-100 px-3 py-2.5 ring-1 ring-stone-200" />
-        {err && <div className="mt-2 text-sm text-red-600">{err}</div>}
+        <textarea value={f.adjustments} onChange={(e) => setF({ ...f, adjustments: e.target.value })} rows={4} className="w-full rounded-xl bg-chrome-raised px-3 py-2.5 ring-1 ring-chrome-line" />
+        {err && <div className="mt-2 text-sm text-red-400">{err}</div>}
         <div className="mt-3 flex gap-2">
           <Btn variant="ghost" onClick={() => { setForm(false); clearPrefill(); }}>Annuler</Btn>
           <Btn className="flex-1" onClick={submit}>Enregistrer</Btn>
@@ -158,15 +158,15 @@ export default function Journal({
   if (view)
     return (
       <Card>
-        <button className="mb-2 text-sm text-amber-700 underline" onClick={() => setView(null)}>← Retour au carnet</button>
+        <button className="mb-2 text-sm text-chrome-blue underline" onClick={() => setView(null)}>← Retour au carnet</button>
         {view.photo && /* eslint-disable-next-line @next/next/no-img-element */ <img src={view.photo} alt={view.title} className="mb-3 w-full rounded-xl object-cover" />}
         <H sub={new Date(view.bakedAt).toLocaleDateString("fr-FR", { dateStyle: "long" })}>{view.title}</H>
-        <div className="mb-2 grid grid-cols-3 gap-2 text-center text-xs text-stone-600">
+        <div className="mb-2 grid grid-cols-3 gap-2 text-center text-xs text-chrome-muted">
           <div>Global<br /><Stars value={view.rating} /></div><div>Croûte<br /><Stars value={view.crust} /></div><div>Mie<br /><Stars value={view.crumb} /></div>
         </div>
-        {view.summary && <div className="rounded-lg bg-amber-50 p-2 text-xs text-amber-900">{view.summary}</div>}
+        {view.summary && <div className="rounded-lg bg-chrome-blue-tint p-2 text-xs text-chrome-blue">{view.summary}</div>}
         {view.notes && <><Label>Notes</Label><p className="whitespace-pre-wrap text-sm">{view.notes}</p></>}
-        {view.adjustments && <><Label>Ajustements</Label><p className="whitespace-pre-wrap rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{view.adjustments}</p></>}
+        {view.adjustments && <><Label>Ajustements</Label><p className="whitespace-pre-wrap rounded-xl bg-emerald-950 p-3 text-sm text-emerald-200">{view.adjustments}</p></>}
         <div className="mt-4 flex gap-2">
           {view.config && <Btn className="flex-1" onClick={() => onLoadRecipe(view.config!)}>🔁 Refaire cette fournée</Btn>}
           <Btn variant="danger" onClick={() => del("journal", view.id)}>🗑</Btn>
@@ -181,18 +181,18 @@ export default function Journal({
           <H sub={`${entries.length} fournée(s) notée(s)`}>📖 Carnet de bord</H>
           <Btn className="mb-3" onClick={openForm}>＋ Ajouter</Btn>
         </div>
-        {err && <div className="text-sm text-red-600">{err}</div>}
-        {loading && <div className="text-sm text-stone-500">Chargement…</div>}
-        {!loading && entries.length === 0 && <div className="py-6 text-center text-sm text-stone-500">Aucune fournée pour le moment. Votre premier pain mérite une photo !</div>}
+        {err && <div className="text-sm text-red-400">{err}</div>}
+        {loading && <div className="text-sm text-chrome-muted">Chargement…</div>}
+        {!loading && entries.length === 0 && <div className="py-6 text-center text-sm text-chrome-muted">Aucune fournée pour le moment. Votre premier pain mérite une photo !</div>}
         <div className="grid grid-cols-1 gap-2">
           {entries.map((e) => (
-            <button key={e.id} onClick={() => setView(e)} className="flex gap-3 rounded-xl bg-stone-50 p-2 text-left ring-1 ring-stone-200 active:scale-[.99]">
-              {e.photo ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={e.photo} alt="" className="h-20 w-20 shrink-0 rounded-lg object-cover" /> : <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-3xl">🍞</div>}
+            <button key={e.id} onClick={() => setView(e)} className="flex gap-3 rounded-xl bg-chrome-raised p-2 text-left ring-1 ring-chrome-line active:scale-[.99]">
+              {e.photo ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={e.photo} alt="" className="h-20 w-20 shrink-0 rounded-lg object-cover" /> : <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-chrome-blue-tint text-3xl">🍞</div>}
               <div className="min-w-0 flex-1">
                 <div className="truncate font-bold">{e.title}</div>
-                <div className="text-xs text-stone-500">{new Date(e.bakedAt).toLocaleDateString("fr-FR", { dateStyle: "medium" })}</div>
+                <div className="text-xs text-chrome-muted">{new Date(e.bakedAt).toLocaleDateString("fr-FR", { dateStyle: "medium" })}</div>
                 <Stars value={e.rating} />
-                {e.adjustments && <div className="truncate text-xs text-emerald-700">↳ {e.adjustments.split("\n")[0]}</div>}
+                {e.adjustments && <div className="truncate text-xs text-emerald-400">↳ {e.adjustments.split("\n")[0]}</div>}
               </div>
             </button>
           ))}
@@ -201,15 +201,15 @@ export default function Journal({
 
       <Card>
         <H sub="Retrouvez vos configurations">💾 Recettes sauvegardées</H>
-        {saved.length === 0 && <div className="text-sm text-stone-500">Aucune recette sauvegardée. Utilisez « Sauvegarder » dans la recette.</div>}
+        {saved.length === 0 && <div className="text-sm text-chrome-muted">Aucune recette sauvegardée. Utilisez « Sauvegarder » dans la recette.</div>}
         <ul className="space-y-2">
           {saved.map((s) => {
             const r = (() => { try { return computeRecipe(s.config); } catch { return null; } })();
             return (
-              <li key={s.id} className="flex items-center gap-2 rounded-xl bg-stone-50 p-2 ring-1 ring-stone-200">
+              <li key={s.id} className="flex items-center gap-2 rounded-xl bg-chrome-raised p-2 ring-1 ring-chrome-line">
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-bold">{s.name}</div>
-                  {r && <div className="text-xs text-stone-500">{s.config.qty} × {s.config.unitWeight} g · {r.hydBase}% · {r.doseText.split("(")[0]}</div>}
+                  {r && <div className="text-xs text-chrome-muted">{s.config.qty} × {s.config.unitWeight} g · {r.hydBase}% · {r.doseText.split("(")[0]}</div>}
                 </div>
                 <Btn variant="primary" className="px-3 py-2 text-xs" onClick={() => onLoadRecipe(s.config)}>Ouvrir</Btn>
                 <Btn variant="ghost" className="px-3 py-2 text-xs" onClick={() => del("recipes", s.id)}>🗑</Btn>

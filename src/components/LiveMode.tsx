@@ -143,18 +143,18 @@ export default function LiveMode({
 
   return (
     <div className="space-y-3">
-      <Card className="bg-stone-900 text-white ring-stone-800">
+      <Card className="bg-chrome-surface text-white ring-chrome-line">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="text-xs uppercase tracking-wide text-amber-400">Fournée en cours</div>
+            <div className="text-xs uppercase tracking-wide text-chrome-blue">Fournée en cours</div>
             <div className="text-lg font-bold">{run.name}</div>
-            <div className="text-xs text-stone-400 capitalize">Dégustation prévue {fmtFull(eatAt)}</div>
+            <div className="text-xs text-chrome-muted capitalize">Dégustation prévue {fmtFull(eatAt)}</div>
           </div>
           <button className="rounded-lg bg-white/10 px-2 py-1 text-xs" onClick={() => { if (confirm("Abandonner cette fournée ?")) setRun(() => null); }}>✕ Abandonner</button>
         </div>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
-          <button onClick={() => setSpeakOn(!speakOn)} className={`rounded-full px-3 py-1.5 font-semibold ${speakOn ? "bg-amber-500 text-stone-900" : "bg-white/10"}`}>🔊 Alertes parlées {speakOn ? "ON" : "OFF"}</button>
-          <button onClick={() => setWake(!wake)} className={`rounded-full px-3 py-1.5 font-semibold ${wake ? "bg-amber-500 text-stone-900" : "bg-white/10"}`}>📱 Écran allumé {wake ? "ON" : "OFF"}</button>
+          <button onClick={() => setSpeakOn(!speakOn)} className={`rounded-full px-3 py-1.5 font-semibold ${speakOn ? "bg-chrome-blue text-chrome-bg" : "bg-white/10"}`}>🔊 Alertes parlées {speakOn ? "ON" : "OFF"}</button>
+          <button onClick={() => setWake(!wake)} className={`rounded-full px-3 py-1.5 font-semibold ${wake ? "bg-chrome-blue text-chrome-bg" : "bg-white/10"}`}>📱 Écran allumé {wake ? "ON" : "OFF"}</button>
           {perm !== "granted" && (
             <button onClick={async () => setPerm(String(await askNotifications()))} className="rounded-full bg-red-500 px-3 py-1.5 font-semibold">🔔 Activer les notifications</button>
           )}
@@ -173,13 +173,13 @@ export default function LiveMode({
         </Card>
       ) : (
         cur && (
-          <Card className={overdue ? "ring-2 ring-red-400" : inProgress ? "ring-2 ring-amber-400" : ""}>
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-stone-500">
+          <Card className={overdue ? "ring-2 ring-red-500" : inProgress ? "ring-2 ring-chrome-blue" : ""}>
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-chrome-muted">
               <span>Étape {idx + 1}/{run.steps.length}</span>
               <span>{cur.durationMin > 0 ? fmtDur(cur.durationMin) : ""}</span>
             </div>
             <div className="mt-1 text-xl font-bold leading-tight">{cur.title}</div>
-            <div className={`mt-3 rounded-2xl p-4 text-center ${overdue ? "bg-red-50 text-red-700" : inProgress ? "bg-amber-50 text-amber-800 pl-ring" : "bg-stone-100 text-stone-700"}`}>
+            <div className={`mt-3 rounded-2xl p-4 text-center ${overdue ? "bg-red-950 text-red-300" : inProgress ? "bg-chrome-blue-tint text-chrome-blue pl-ring" : "bg-chrome-raised text-chrome-ink"}`}>
               <div className="text-xs font-semibold uppercase tracking-wide">
                 {!inProgress ? `Commence à ${fmtClock(cur.startMs)} · dans` : overdue ? "Temps dépassé de" : "Temps restant"}
               </div>
@@ -187,15 +187,15 @@ export default function LiveMode({
                 {fmtCountdown(!inProgress ? cur.startMs - now : Math.abs(remaining))}
               </div>
               {inProgress && cur.durationMin > 0 && (
-                <div className="mx-auto mt-2 h-2 w-full overflow-hidden rounded-full bg-black/10">
-                  <div className={`h-full ${overdue ? "bg-red-500" : "bg-amber-500"}`} style={{ width: `${pct}%` }} />
+                <div className="mx-auto mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className={`h-full ${overdue ? "bg-red-500" : "bg-chrome-blue"}`} style={{ width: `${pct}%` }} />
                 </div>
               )}
             </div>
-            <p className="mt-3 text-sm text-stone-700">{cur.detail}</p>
+            <p className="mt-3 text-sm text-chrome-ink">{cur.detail}</p>
             {cur.gesture && <div className="mt-3"><GestureCard id={cur.gesture} /></div>}
             {nextAlert && (
-              <div className="mt-3 rounded-xl bg-red-50 p-2 text-sm text-red-800 ring-1 ring-red-200">
+              <div className="mt-3 rounded-xl bg-red-950 p-2 text-sm text-red-300 ring-1 ring-red-800">
                 🔔 À {fmtClock(nextAlert.atMs)} : <b>{nextAlert.title}</b>
               </div>
             )}
@@ -213,11 +213,11 @@ export default function LiveMode({
       <Card>
         <div className="flex items-center justify-between">
           <H sub="Mains pleines de farine ? Parlez.">🎙 Mains libres</H>
-          <button onClick={toggleVoice} className={`mb-3 flex h-14 w-14 items-center justify-center rounded-full text-2xl shadow ${listening ? "bg-red-500 text-white pl-ring" : "bg-amber-600 text-white"}`}>
+          <button onClick={toggleVoice} className={`mb-3 flex h-14 w-14 items-center justify-center rounded-full text-2xl shadow ${listening ? "bg-red-500 text-white pl-ring" : "bg-chrome-blue-strong text-white"}`}>
             {listening ? "■" : "🎤"}
           </button>
         </div>
-        {heard && <div className="rounded-xl bg-stone-100 p-2 text-xs text-stone-600">{heard}</div>}
+        {heard && <div className="rounded-xl bg-chrome-raised p-2 text-xs text-chrome-muted">{heard}</div>}
         <div className="mt-2 flex gap-2">
           <Btn variant="ghost" className="flex-1 text-xs" onClick={tellRemaining}>⏳ Temps restant</Btn>
           <Btn variant="ghost" className="flex-1 text-xs" onClick={() => cur && speak(`${cur.title}. ${cur.detail}`)}>🔊 Lire l'étape</Btn>
@@ -232,9 +232,9 @@ export default function LiveMode({
             const done = !!run.done[s.id];
             const active = i === idx;
             return (
-              <li key={s.id} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${active ? "bg-amber-50 ring-1 ring-amber-300" : ""} ${done ? "text-stone-400 line-through" : ""}`}>
+              <li key={s.id} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${active ? "bg-chrome-blue-tint ring-1 ring-chrome-blue/40" : ""} ${done ? "text-chrome-muted line-through" : ""}`}>
                 <span className="w-5 text-center">{done ? "✅" : active ? "▶" : "○"}</span>
-                <span className="w-24 shrink-0 text-xs tabular-nums text-stone-500">{new Date(s.startMs).toLocaleDateString("fr-FR", { weekday: "short" })} {fmtClock(s.startMs)}</span>
+                <span className="w-24 shrink-0 text-xs tabular-nums text-chrome-muted">{new Date(s.startMs).toLocaleDateString("fr-FR", { weekday: "short" })} {fmtClock(s.startMs)}</span>
                 <span className="flex-1">{s.title}</span>
               </li>
             );

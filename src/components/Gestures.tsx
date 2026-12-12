@@ -107,13 +107,13 @@ function Scene({ id }: { id: GestureId }) {
 export function GestureCard({ id, compact }: { id: GestureId; compact?: boolean }) {
   const g = GESTURES[id];
   return (
-    <div className="overflow-hidden rounded-2xl bg-amber-50 ring-1 ring-amber-200">
+    <div className="overflow-hidden rounded-2xl bg-chrome-blue-tint ring-1 ring-chrome-line">
       <div className={compact ? "h-28" : "h-40"}>
         <Scene id={id} />
       </div>
       <div className="p-3">
-        <div className="text-sm font-bold text-amber-900">🎬 {g.title}</div>
-        <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-xs text-stone-700">
+        <div className="text-sm font-bold text-chrome-blue">🎬 {g.title}</div>
+        <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-xs text-chrome-ink">
           {g.steps.map((s, i) => (
             <li key={i}>{s}</li>
           ))}
